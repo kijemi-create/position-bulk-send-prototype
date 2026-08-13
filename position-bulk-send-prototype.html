@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포지션 제안 다건 발송 프로토타입</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#292929;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.45px}button,input{font:inherit}button{cursor:pointer}.app{min-width:1160px;padding:44px 54px 110px}.page-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:31px}.page-top h1{font-size:31px;margin:0;font-weight:800;letter-spacing:-1.4px}.products{display:flex;gap:9px;align-items:center;font-weight:700}.products .ticket{font-size:15px}.products button{border:1px solid #e1e1e1;background:#fff;border-radius:8px;padding:12px 14px;font-size:14px;font-weight:700}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:44px}.chip,.condition{background:#fff;border:1px solid #e5e5e5;color:#555;border-radius:24px;padding:12px 20px;font-size:15px;white-space:nowrap}.chip:after{content:'⌄';margin-left:10px;color:#777;font-weight:bold}.condition:before{content:'⚙';margin-right:8px}.controls{display:flex;align-items:center;gap:11px;margin-bottom:45px}.viewbtn,.sort,.search-type,.keyword{height:56px;background:white;border:1px solid #ddd;border-radius:5px}.viewbtn{width:58px;font-size:22px}.sort{padding:0 20px;font-size:15px}.exclude{display:flex;gap:10px;align-items:center;color:#555;font-size:15px;margin-left:9px}.exclude input{width:25px;height:25px;accent-color:#1464f5}.searchbox{margin-left:auto;display:flex;gap:10px}.search-type{width:135px;padding:0 14px;text-align:left}.search-type:after{content:'▾';float:right}.keyword{width:335px;padding:0 16px;color:#a3a3a3;font-size:15px}.keyword span{float:right;color:#222;font-size:24px;line-height:48px}.total{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px;font-size:16px}.total label{display:flex;gap:10px;align-items:center}.total input{width:28px;height:28px;accent-color:#1464f5}.total strong{font-size:17px}.candidate{border:1px solid #e4e4e4;border-radius:10px;margin-bottom:17px;min-height:232px;padding:31px 32px;display:grid;grid-template-columns:34px 62px 1fr 220px;gap:0;position:relative}.candidate.selected{border-color:#cadeff;background:#fcfdff}.candidate input{width:28px;height:28px;margin:3px 0;accent-color:#1464f5}.lock{width:54px;height:54px;background:linear-gradient(135deg,#e7e7e7,#c7c7c7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:21px}.profile{padding-left:8px}.headline{font-size:18px;font-weight:700;margin:5px 0 24px}.headline .muted{font-weight:400;color:#555}.badge{font-size:14px;background:#f0e5ff;color:#8947e7;border-radius:4px;padding:5px 7px;margin-left:7px}.badge.gray{color:#777;background:white;border:1px solid #ddd}.detail{font-size:16px;color:#4b4b4b;line-height:2.45}.detail b{display:inline-block;width:51px;color:#aaa;font-weight:500}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.tag{background:#f0f3f8;color:#70819b;font-size:14px;padding:7px 9px;border-radius:5px}.pill{border:1px solid #dbe1e9;background:#fff;color:#4c5b73;font-weight:600;font-size:13px;padding:7px 10px;border-radius:20px}.actions{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.icons{display:flex;gap:10px;margin-bottom:15px}.icon{border:1px solid #e5e5e5;background:#fff;border-radius:6px;width:43px;height:43px;color:#888;font-size:20px}.single{background:#252525;color:#fff;border:0;border-radius:5px;padding:13px 18px;font-weight:700;font-size:15px}.status{font-size:14px;margin-top:17px;color:#555}.status a{color:#6e9df5;font-weight:700;margin-left:9px}.seen{font-size:14px;color:#99a9be;margin-top:18px}.floatbar{position:fixed;z-index:7;bottom:34px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:24px;min-width:730px;background:#29313b;color:#fff;padding:12px 14px 12px 25px;border-radius:14px;box-shadow:0 10px 30px #0005}.floatbar.show{display:flex}.selcount{font-size:16px;flex:1}.selcount b{color:#1474ff}.reset{border:0;background:none;color:#fff;font-weight:700;font-size:16px}.reset:before{content:'↻';font-size:24px;vertical-align:-2px;margin-right:7px}.bulk{background:#fff;border:0;border-radius:10px;padding:17px 24px;color:#242424;font-size:17px;font-weight:800}.dim{display:none;position:fixed;inset:0;background:#0009;z-index:10}.dim.show{display:block}.drawer{position:fixed;z-index:11;right:0;top:0;width:min(910px,55vw);height:100vh;background:#fff;box-shadow:-12px 0 30px #0002;transform:translateX(100%);transition:.25s transform;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{height:73px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;padding:0 30px;gap:20px;position:sticky;top:0;background:#fff;z-index:3}.x{border:0;background:none;color:#aaa;font-size:36px;font-weight:200;line-height:1}.drawer-head h2{font-size:25px;margin:0}.drawer-body{padding:26px 40px 120px}.warning{border:1px solid #ccd3db;background:#f8fafc;border-radius:10px;padding:17px 21px;color:#52606d;font-size:14px;margin-bottom:40px}.warning:before{content:'ⓘ';margin-right:8px;color:#6d8197}.section-title{font-size:17px;font-weight:800;margin:27px 0 13px}.section-title em{color:#ff4b4b;font-style:normal}.help{font-size:13px;color:#999;font-weight:400;margin-left:5px}.option-tabs{display:flex;gap:8px}.option{border:1px solid #e2e5ea;background:#fff;border-radius:9px;padding:19px;width:50%;font-weight:700;font-size:16px;text-align:left}.option.on{border-color:#397cf5;box-shadow:inset 0 0 0 1px #397cf5}.option i{display:inline-block;border:1px solid #ccd3dc;border-radius:50%;width:25px;height:25px;vertical-align:-6px;margin-right:10px}.option.on i{border:7px solid #1464f5}.selectrow{background:#fafbfc;padding:20px;display:flex;gap:12px;margin-top:12px;border-radius:10px}.selectposition{background:#fff;border:1px solid #cfd4db;color:#999;border-radius:8px;padding:17px 20px;flex:1;font-size:15px}.selectposition:after{content:'⌄';float:right;color:#999}.addposition{border:1px solid #d8dbe0;background:#fff;border-radius:8px;padding:0 19px;font-weight:700}.textarea{border:1px solid #ced3d9;border-radius:10px;padding:21px;min-height:190px;font-size:15px;line-height:1.9}.tip{background:#edf4ff;color:#296bf6;border-radius:8px;margin-top:11px;padding:19px;font-weight:700}.inputlike{border:1px solid #ced3d9;border-radius:8px;padding:17px;color:#555}.inputlike:after{content:'▣';float:right}.usage{position:fixed;bottom:0;right:0;width:min(910px,55vw);background:#fff;border-top:1px solid #e5e5e5;padding:17px 40px;display:flex;align-items:center;gap:20px;z-index:12}.usage-text{flex:1;font-weight:700;color:#666;position:relative}.usage-text b{color:#1464f5}.info-button{border:0;background:none;color:#1464f5;padding:0 3px;font-size:17px;vertical-align:-1px}.charge-tip{display:none;position:absolute;left:0;bottom:38px;width:430px;background:#fff;color:#505964;border-radius:9px;padding:18px 20px;font-weight:400;font-size:14px;line-height:1.55;box-shadow:0 7px 24px #0002}.charge-tip.show{display:block}.preview{border:1px solid #d5d9de;background:#fff;border-radius:9px;padding:16px 27px;color:#999;font-weight:700}.submit{border:0;background:#1464f5;color:#fff;border-radius:9px;padding:17px 28px;font-weight:800;position:relative;overflow:hidden;min-width:106px}.submit.loading{color:transparent;pointer-events:none}.submit.loading:after{content:'';position:absolute;left:11px;right:11px;bottom:8px;height:3px;border-radius:4px;background:#8bb7ff;animation:loadbar 1.4s ease-in-out forwards}.submit.loading:before{content:'발송 중';position:absolute;z-index:1;inset:0;display:grid;place-items:center;color:#fff;font-size:14px}@keyframes loadbar{from{transform:scaleX(.06);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}.drawer-loading{display:none;position:absolute;inset:73px 0 0;background:#fff;z-index:8;align-items:center;justify-content:center;text-align:center}.drawer-loading.show{display:flex}.drawer-loading .loader-dot{width:42px;height:42px;border-radius:50%;border:4px solid #dbe9ff;border-top-color:#1464f5;animation:spin .85s linear infinite;margin:0 auto 19px}@keyframes spin{to{transform:rotate(360deg)}}.drawer-loading h3{font-size:20px;margin:0 0 10px}.drawer-loading p{color:#69707a;font-size:14px;line-height:1.7;margin:0}.modalwrap{display:none;position:fixed;z-index:20;inset:0;background:#0008;align-items:center;justify-content:center}.modalwrap.show{display:flex}.alert{background:#fff;border-radius:14px;width:410px;overflow:hidden;box-shadow:0 16px 36px #0004}.alert .abox{padding:30px 29px 24px}.alert h3{font-size:19px;margin:0 0 14px}.alert p{margin:0;color:#555;line-height:1.6;font-size:15px}.alert .afoot{border-top:1px solid #eee;display:flex}.alert .afoot button{width:50%;border:0;background:#fff;padding:17px;font-size:15px;font-weight:700}.alert .afoot .blue{color:#1464f5}.result-drawer{position:fixed;z-index:13;right:0;top:0;width:min(1020px,58vw);height:100vh;background:#fff;box-shadow:-12px 0 30px #0002;transform:translateX(100%);transition:.25s transform;overflow:auto;padding-bottom:100px}.result-drawer.show{transform:translateX(0)}.result-head{height:80px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;padding:0 30px;gap:18px;position:sticky;top:0;background:#fff;z-index:3}.result-head h1{font-size:24px}.result-main{width:auto;max-width:none;margin:34px 45px}.result-main h2{font-size:16px;margin:0 0 15px}.result-box{background:#f7f8fb;border-radius:12px;padding:20px;margin-bottom:22px}.result-title{font-size:19px;font-weight:800;display:flex;align-items:center}.green{color:#00ae68}.red{color:#ff3737}.amount{margin-left:auto;font-size:22px}.result-detail{background:#fff;border:1px solid #e5e8ed;border-radius:10px;padding:18px 21px;margin-top:21px}.result-line{display:flex;line-height:2.1;color:#666;font-size:16px}.result-line b{margin-left:auto;color:#333}.failed-link{display:block;text-align:center;border:0;background:none;width:100%;font-weight:700;margin:18px 0 0}.inline-failures{display:none;background:#fff;border:1px solid #e5e8ed;border-radius:10px;margin-top:16px;overflow:hidden}.inline-failures.show{display:block}.failrow{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.4fr;padding:14px 17px;border-bottom:1px solid #eee;font-size:14px}.failrow.head{background:#fafafa;color:#777}.result-divider{border:0;border-top:1px solid #eee;margin:34px 0}.usagecards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.usagecard{background:#f7f8fb;border-radius:10px;padding:21px;min-height:133px;color:#555;font-size:16px}.usagecard b{display:block;color:#222;text-align:right;font-size:26px;margin-top:34px}.result-go{position:fixed;z-index:14;right:34px;bottom:28px;background:#222;color:#fff;border:0;border-radius:10px;padding:20px 30px;font-size:16px;font-weight:800}.failure-list{display:none}
+</style></head>
+<body>
+<div class="app" id="searchPage"><header class="page-top"><h1>인재 검색</h1><div class="products"><span class="ticket">🎟 N건 보유</span><button>포지션 제안 상품</button></div></header><section class="filters"><button class="chip filter-change">거주지</button><button class="chip filter-change">희망 근무지</button><button class="chip filter-change">직무</button><button class="chip filter-change">산업</button><button class="chip filter-change">스킬</button><button class="chip filter-change">경력</button><button class="chip filter-change">나이</button><button class="chip filter-change">성별</button><button class="chip filter-change">학력</button><button class="chip filter-change">구직상태</button><button class="condition filter-change">조건추가</button></section><section class="controls"><button class="viewbtn">☷</button><button class="sort filter-change">↕ 정렬 : 업데이트일순</button><label class="exclude"><input type="checkbox"> 포지션 제안한 인재 제외</label><div class="searchbox"><button class="search-type">통합검색</button><div class="keyword">키워드를 자유롭게 입력해주세요. <span>⌕</span></div></div></section><div class="total"><label><input id="all" type="checkbox"> 전체 선택</label><strong>총 1,747,161명</strong></div><div id="candidateList"></div></div>
+<div class="floatbar" id="floatbar"><span class="selcount"><b id="selectedCount">0</b> /100명 선택</span><button class="reset" id="reset">선택 해제</button><button class="bulk" id="bulkOpen">포지션 제안하기</button></div>
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="drawer"><header class="drawer-head"><button class="x closeDrawer">×</button><h2>포지션 제안</h2></header><div class="drawer-body"><div class="warning">무분별한 다건 발송은 제안 수락률을 낮출 수 있습니다.</div><h3 class="section-title">제안 포지션 <em>*</em><span class="help">선택한 포지션 정보가 제안에 포함돼 발송됩니다.</span></h3><div class="option-tabs"><button class="option on"><i></i>등록 포지션</button><button class="option"><i></i>진행 중 공고</button></div><div class="selectrow"><button class="selectposition">제안할 포지션을 선택해 주세요.</button><button class="addposition">⊕ 포지션 등록</button></div><h3 class="section-title">제안 내용</h3><div class="textarea">안녕하세요. 잡코리아 입니다.<br>저희가 찾고있는 포지션에 적합한 인재라고 생각되어 이렇게 제안 드립니다.<br>긍정적인 검토 부탁드리며, 관련 자세한 내용이 궁금하시다면 응답기간 내 회신 부탁 드립니다.</div><div class="tip">▣　수락률 높이는 제안 메시지 작성 TIP!　⌄</div><h3 class="section-title">응답 기간</h3><div class="inputlike">오늘 기준 +5일　yyyy.mm.dd</div><h3 class="section-title">담당자 정보</h3><div class="inputlike">김채용 · hr@worksphere.co.kr</div></div><footer class="usage"><div class="usage-text">남은 건 수 : <span id="expectedText">0</span>건 중 <b id="expectedUse">0건 차감</b><button class="info-button" id="chargeInfo" aria-label="상품 차감 기준 안내">ⓘ</button><div class="charge-tip" id="chargeTip">포지션 제안을 받을 수 없거나 동일 포지션을 이미 제안한 인재는 제외하고, 신규 포지션 제안에만 상품 건수가 차감됩니다.</div></div><button class="preview">미리보기</button><button class="submit" id="send">제안하기</button></footer></aside>
+<div class="modalwrap" id="alert"><div class="alert"><div class="abox"><h3 id="alertTitle">검색 조건 변경</h3><p id="alertText">선택한 내역이 모두 해제됩니다.<br>검색 조건을 변경할까요?</p></div><div class="afoot"><button id="alertCancel">취소</button><button id="alertConfirm" class="blue">확인</button></div></div></div>
+<div class="modalwrap" id="loading"><div class="alert"><div class="abox" style="text-align:center;padding:45px 25px"><div style="font-size:38px;color:#1464f5">◌</div><h3 style="margin-top:14px">포지션 제안을 발송하고 있습니다</h3><p>선택한 인재에게 순차적으로 발송 중입니다.<br>완료될 때까지 잠시 기다려 주세요.</p></div></div></div>
+<aside class="result-drawer" id="resultDrawer"><header class="result-head"><button class="x" id="back">×</button><h1>포지션 제안 발송 완료</h1></header><main class="result-main"><h2>발송 결과</h2><section class="result-box"><div class="result-title green">●　포지션 제안 건수 <span class="amount" id="sentAmount">0건</span></div><div class="result-detail"><div class="result-line">신규 포지션 제안 <b id="newAmount">0건</b></div><div class="result-line">동일 포지션 재발송 <b id="resendAmount">0건</b></div></div></section><section class="result-box"><div class="result-title red">●　발송 실패 건수 <span class="amount" id="failAmount">0건</span></div><div class="result-detail"><div class="result-line">확인 불가 이력서 ⓘ <b id="offAmount">0건</b></div><div class="result-line">응답 대기 중인 인재 ⓘ <b id="pendingAmount">0건</b></div><div class="result-line">서버 · 네트워크 오류 ⓘ <b>0건</b></div></div><button class="failed-link" id="failedOpen">실패한 인재 리스트 보기　〉</button><div class="inline-failures" id="inlineFailures"><div class="failrow head"><div>이름</div><div>성별 · 출생년도</div><div>총 경력</div><div>실패 사유</div></div><div id="failRows"></div></div></section><hr class="result-divider"><h2>상품 사용 내역</h2><div class="usagecards"><div class="usagecard">사용 상품 건수<b id="usageAmount">0건</b></div><div class="usagecard">잔여 상품 건수<b id="remainAmount">48건</b></div></div></main><button class="result-go">포지션 제안 관리 바로가기</button></aside>
+<script>
+const people=[['김**','여, 1990년 (만 36세)','12년 6개월','최근 활동','ok'],['이**','여, 1990년 (만 36세)','12년 6개월','응답률 높음','ok'],['박**','남, 1988년 (만 38세)','14년 2개월','최근 활동','resend'],['최**','여, 1996년 (만 30세)','4년 1개월','구직중','off'],['정**','남, 1991년 (만 35세)','9년 5개월','최근 활동','pending']];const selected=new Set(),list=document.getElementById('candidateList');
+list.innerHTML=people.map((p,i)=>`<article class="candidate" data-i="${i}"><input class="person" data-i="${i}" type="checkbox" aria-label="${p[0]} 선택"><div class="lock">♙</div><div class="profile"><div class="headline">${p[0]} <span class="muted">${p[1]} · 경력 ${p[2]}</span><span class="badge">${p[3]}</span><span class="badge gray">구직중</span></div><div class="detail"><div><b>경력</b>㈜기업명　|　백엔드 개발자　|　${p[2]}　|　재직중</div><div><b>학력</b>최종 학력 (예. 모니모니대학교 잡코대학원)　|　컴퓨터공학과　|　졸업</div><div><b>희망</b>서울, 경기　·　5,000만원</div></div><div class="tags"><span class="tag">직무 키워드</span><span class="tag">백엔드 개발</span><span class="tag">Java</span><span class="tag">+2</span><span class="tag">스킬 키워드</span><span class="tag">Figma</span><span class="tag">+99</span></div><div class="tags"><span class="pill">▣ 평균 근속 N년 이상</span><span class="pill">▥ 대기업 근무 경력</span><span class="pill">◉ 최근 구직 활동</span><span class="pill">⌕ 다른 기업이 많이 찾는</span><span class="pill">✦ 요즘 뜨는 인재</span></div></div><div class="actions"><div class="icons"><button class="icon">☆</button><button class="icon">▤</button></div><button class="single">포지션 제안하기</button><div class="status">✓ 26.01.05 제안 <a>수락</a></div><div class="seen">열람한 인재</div></div></article>`).join('');
+function update(){const n=selected.size;document.getElementById('selectedCount').textContent=n;document.getElementById('floatbar').classList.toggle('show',n>0);document.getElementById('expectedUse').textContent=[...selected].filter(i=>people[i][4]==='ok').length+'건 차감';document.getElementById('expectedText').textContent='48';document.getElementById('all').checked=n===people.length;}
+function clearAll(){selected.clear();document.querySelectorAll('.person').forEach(x=>x.checked=false);document.querySelectorAll('.candidate').forEach(x=>x.classList.remove('selected'));update()}
+document.querySelectorAll('.person').forEach(x=>x.onchange=e=>{let i=+e.target.dataset.i;if(e.target.checked){if(selected.size>=100){e.target.checked=false;showAlert('선택 인원 초과','최대 100명까지 선택할 수 있습니다.','확인',null)}else{selected.add(i);e.target.closest('.candidate').classList.add('selected')}}else{selected.delete(i);e.target.closest('.candidate').classList.remove('selected')}update()});document.getElementById('all').onchange=e=>{selected.clear();document.querySelectorAll('.person').forEach((x,i)=>{x.checked=e.target.checked;if(e.target.checked)selected.add(i);x.closest('.candidate').classList.toggle('selected',e.target.checked)});update()};document.getElementById('reset').onclick=clearAll;
+const drawer=document.getElementById('drawer'),dim=document.getElementById('dim');drawer.insertAdjacentHTML('afterbegin','<div class="drawer-loading" id="drawerLoading"><div><div class="loader-dot"></div><h3>포지션 제안을 발송하고 있습니다</h3><p>선택한 인재에게 순차적으로 발송 중입니다.<br>완료될 때까지 잠시 기다려 주세요.</p></div></div>');document.getElementById('drawerLoading').style.zIndex='20';document.getElementById('bulkOpen').onclick=()=>{drawer.classList.add('show');dim.classList.add('show')};document.querySelector('.closeDrawer').onclick=()=>{drawer.classList.remove('show');dim.classList.remove('show')};
+document.getElementById('chargeInfo').onclick=e=>{e.stopPropagation();document.getElementById('chargeTip').classList.toggle('show')};document.addEventListener('click',e=>{if(!e.target.closest('.usage-text'))document.getElementById('chargeTip').classList.remove('show')});
+let action=null;function showAlert(title,text,confirm='확인',fn){document.getElementById('alertTitle').textContent=title;document.getElementById('alertText').innerHTML=text;document.getElementById('alertConfirm').textContent=confirm;action=fn;document.getElementById('alert').classList.add('show')}document.getElementById('alertCancel').onclick=()=>document.getElementById('alert').classList.remove('show');document.getElementById('alertConfirm').onclick=()=>{document.getElementById('alert').classList.remove('show');if(action)action()};document.querySelectorAll('.filter-change').forEach(x=>x.onclick=()=>selected.size?showAlert('검색 조건 변경','선택한 내역이 모두 해제됩니다.<br>검색 조건을 변경할까요?','확인',()=>{clearAll();showAlert('조건 적용 완료','검색 조건이 적용되었습니다.','확인',null)}):showAlert('조건 적용 완료','검색 조건이 적용되었습니다.','확인',null));
+document.getElementById('send').onclick=()=>{const can=[...selected].filter(i=>people[i][4]==='ok'||people[i][4]==='resend');if(!can.length){showAlert('발송 가능한 인재가 없습니다','포지션 제안을 수신할 수 있는 인재를 선택해 주세요.','확인',null);return}document.getElementById('send').classList.add('loading');document.getElementById('drawerLoading').classList.add('show');setTimeout(showResult,1400)};
+function showResult(){document.getElementById('drawerLoading').classList.remove('show');document.getElementById('send').classList.remove('loading');drawer.classList.remove('show');document.getElementById('floatbar').classList.remove('show');dim.classList.add('show');document.getElementById('resultDrawer').classList.add('show');let arr=[...selected],newN=arr.filter(i=>people[i][4]==='ok').length,re=arr.filter(i=>people[i][4]==='resend').length,off=arr.filter(i=>people[i][4]==='off').length,pen=arr.filter(i=>people[i][4]==='pending').length;for(const [id,val] of Object.entries({sentAmount:newN+re+'건',newAmount:newN+'건',resendAmount:re+'건',failAmount:off+pen+'건',offAmount:off+'건',pendingAmount:pen+'건',usageAmount:newN+'건',remainAmount:48-newN+'건'}))document.getElementById(id).textContent=val;document.getElementById('inlineFailures').classList.remove('show');document.getElementById('failedOpen').textContent='실패한 인재 리스트 보기　〉';document.getElementById('failRows').innerHTML=arr.filter(i=>['off','pending'].includes(people[i][4])).map(i=>`<div class="failrow"><div>${people[i][0]}</div><div>${people[i][1]}</div><div>${people[i][2]}</div><div>${people[i][4]==='off'?'확인 불가 이력서':'응답 대기 중인 인재'}</div></div>`).join('')||'<div class="failrow"><div style="grid-column:1/-1;text-align:center;color:#777">발송 실패 인재가 없습니다.</div></div>'}
+document.getElementById('back').onclick=()=>{document.getElementById('resultDrawer').classList.remove('show');dim.classList.remove('show');update()};document.getElementById('failedOpen').onclick=()=>{const panel=document.getElementById('inlineFailures');panel.classList.toggle('show');document.getElementById('failedOpen').textContent=panel.classList.contains('show')?'실패한 인재 리스트 닫기　⌃':'실패한 인재 리스트 보기　〉'};update();
+</script>
+<style>
+  #inlineFailures{height:auto!important;min-height:84px!important;max-height:400px!important;overflow-y:auto!important;position:relative}
+  #inlineFailures .failure-list-caption{position:sticky!important;top:0!important;z-index:5!important}
+  #inlineFailures .failrow.head{position:sticky!important;top:0!important;z-index:6!important;background:#f7f8fb!important;box-shadow:0 1px 0 #e5e8ed}
+  #alert .alert{width:320px!important;height:174px!important;border-radius:14px!important;display:flex;flex-direction:column}#alert .abox{padding:21px 16px 10px!important;flex:1;display:flex;align-items:center;justify-content:center}#alert .abox h3{font-size:18px!important;line-height:1.3!important;letter-spacing:-.7px!important;margin:0!important}#alert .abox p{display:none!important}#alert .afoot{padding:0 16px 16px!important;gap:8px!important}#alert .afoot button{padding:11px 8px!important;border-radius:8px!important;font-size:14px!important}
+</style>
+<script>
+/* 발송 상태와 드로어 열림 상태를 분리해 관리한다. */
+const bulkSendState={status:'idle',drawerOpen:false,drawerClosedWhileSending:false,currentView:'search',timer:null};
+const sendButton=document.getElementById('send');
+const progressPane=document.getElementById('drawerLoading');
+const completionDrawer=document.getElementById('resultDrawer');
+const closeProposalDrawer=()=>{drawer.classList.remove('show');dim.classList.remove('show');bulkSendState.drawerOpen=false;if(bulkSendState.status==='sending')bulkSendState.drawerClosedWhileSending=true};
+document.querySelector('.closeDrawer').onclick=closeProposalDrawer;
+progressPane.innerHTML='<div><div class="loader-dot"></div><h3>포지션 제안을 발송하고 있어요</h3><p>최대 10초 정도 소요될 수 있습니다.</p></div>';
+
+const toast=document.createElement('div');
+toast.id='sendToast';toast.setAttribute('role','status');
+toast.innerHTML='<span>포지션 제안 발송이 완료되었습니다. 총 82건 발송 · 18건 실패</span><button type="button">결과 확인</button>';
+Object.assign(toast.style,{display:'none',position:'fixed',zIndex:'30',left:'50%',bottom:'32px',transform:'translateX(-50%)',background:'#29313b',color:'#fff',padding:'15px 16px 15px 21px',borderRadius:'10px',boxShadow:'0 10px 26px #0004',fontSize:'14px',alignItems:'center',gap:'20px'});
+Object.assign(toast.querySelector('button').style,{border:'0',background:'#fff',color:'#222',borderRadius:'7px',padding:'9px 13px',fontWeight:'700'});
+document.body.appendChild(toast);
+let toastTimer;
+function setCompletionData(){
+ const values={sentAmount:'82건',newAmount:'70건',resendAmount:'12건',failAmount:'18건',offAmount:'10건',pendingAmount:'6건',usageAmount:'70건',remainAmount:'230건'};
+ Object.entries(values).forEach(([id,value])=>document.getElementById(id).textContent=value);
+ document.getElementById('failRows').innerHTML='<div class="failrow"><div>최**</div><div>여, 1996년</div><div>4년 1개월</div><div>확인 불가 이력서</div></div><div class="failrow"><div>정**</div><div>남, 1991년</div><div>9년 5개월</div><div>응답 대기 중인 인재</div></div><div class="failrow"><div>김** 외 15명</div><div>-</div><div>-</div><div>일시적 오류 포함</div></div>';
+ document.getElementById('inlineFailures').classList.remove('show');document.getElementById('failedOpen').textContent='실패한 인재 리스트 보기　〉';
+}
+function openCompletionDrawer(){
+ setCompletionData();toast.style.display='none';clearTimeout(toastTimer);dim.classList.add('show');completionDrawer.classList.add('show');
+}
+function showCompletionToast(){toast.style.display='flex';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display='none',10000)}
+function finishSending(){
+ bulkSendState.status='completed';progressPane.classList.remove('show');sendButton.classList.remove('loading');
+ if(bulkSendState.drawerOpen){drawer.classList.remove('show');bulkSendState.drawerOpen=false;openCompletionDrawer()}
+ else if(bulkSendState.currentView==='search')showCompletionToast();
+}
+function beginSending(){
+ const can=[...selected].filter(i=>people[i][4]==='ok'||people[i][4]==='resend');
+ if(!can.length){showAlert('발송 가능한 인재가 없습니다','포지션 제안을 수신할 수 있는 인재를 선택해 주세요.','확인',null);return}
+ bulkSendState.status='sending';bulkSendState.drawerClosedWhileSending=false;bulkSendState.drawerOpen=true;
+ sendButton.classList.add('loading');progressPane.classList.add('show');
+ bulkSendState.timer=setTimeout(finishSending,4000);
+}
+document.getElementById('bulkOpen').onclick=()=>{
+ if(bulkSendState.status==='completed'){openCompletionDrawer();return}
+ drawer.classList.add('show');dim.classList.add('show');bulkSendState.drawerOpen=true;
+ if(bulkSendState.status==='sending')progressPane.classList.add('show');
+};
+sendButton.onclick=beginSending;
+document.querySelectorAll('.products button').forEach(button=>button.addEventListener('click',event=>{if(bulkSendState.status==='sending'){event.preventDefault();event.stopImmediatePropagation()}},true));
+toast.querySelector('button').onclick=openCompletionDrawer;
+document.getElementById('back').onclick=()=>{completionDrawer.classList.remove('show');dim.classList.remove('show')};
+document.getElementById('failedOpen').onclick=()=>{const panel=document.getElementById('inlineFailures');panel.classList.toggle('show');document.getElementById('failedOpen').textContent=panel.classList.contains('show')?'실패한 인재 리스트 닫기　⌃':'실패한 인재 리스트 보기　〉'};
+/* 메뉴 이동은 발송을 취소하지 않으며, 다른 뷰에서는 완료 알림을 강제하지 않는다. */
+document.querySelectorAll('.products button').forEach(button=>button.addEventListener('click',()=>{bulkSendState.currentView='other';closeProposalDrawer()}));
+
+const drawerCloseButton=document.querySelector('.closeDrawer');
+function setDrawerCloseDisabled(disabled){drawerCloseButton.disabled=disabled;drawerCloseButton.style.opacity=disabled?'.35':'1';drawerCloseButton.style.cursor=disabled?'not-allowed':'pointer';drawerCloseButton.setAttribute('aria-disabled',String(disabled))}
+drawerCloseButton.onclick=()=>{if(bulkSendState.status==='sending')return;closeProposalDrawer()};
+const originalBeginSending=beginSending;
+beginSending=function(){originalBeginSending();if(bulkSendState.status==='sending')setDrawerCloseDisabled(true)};
+const originalFinishSending=finishSending;
+finishSending=function(){setDrawerCloseDisabled(false);originalFinishSending()};
+sendButton.onclick=beginSending;
+
+const failureHelp=document.createElement('div');
+failureHelp.setAttribute('role','tooltip');
+Object.assign(failureHelp.style,{display:'none',position:'fixed',zIndex:'40',maxWidth:'340px',padding:'13px 16px',borderRadius:'8px',background:'#222',color:'#fff',fontSize:'14px',lineHeight:'1.5',boxShadow:'0 6px 18px #0003',pointerEvents:'none'});
+document.body.appendChild(failureHelp);
+function attachFailureTooltips(){
+ const definitions=[['확인 불가 이력서','삭제 · 탈퇴 · 차단되었거나 제안 받기 OFF 상태인 인재입니다.'],['응답 대기 중인 인재','같은 포지션을 이미 제안했고, 응답 대기 중인 인재입니다.'],['서버 · 네트워크 오류','일시적 오류로 발송에 실패했습니다. 다시 시도해 주세요.']];
+ document.querySelectorAll('#resultDrawer .result-line').forEach(line=>{
+  const label=line.childNodes[0]?.textContent?.trim()||'';const found=definitions.find(([name])=>label.startsWith(name));if(!found)return;
+  line.innerHTML=`<span>${found[0]} <button type="button" class="failure-help" aria-label="${found[0]} 안내" data-tooltip="${found[1]}">?</button></span><b>${line.querySelector('b').textContent}</b>`;
+ });
+ document.querySelectorAll('.failure-help').forEach(button=>{
+  button.style.cssText='border:1px solid #a8adb5;background:#fff;color:#777;border-radius:50%;width:18px;height:18px;padding:0;font-size:12px;line-height:16px;margin-left:4px;vertical-align:1px';
+  button.onmouseenter=()=>{failureHelp.textContent=button.dataset.tooltip;const rect=button.getBoundingClientRect();failureHelp.style.left=Math.max(16,rect.left-18)+'px';failureHelp.style.top=Math.max(12,rect.top-58)+'px';failureHelp.style.display='block'};
+  button.onmouseleave=()=>failureHelp.style.display='none';button.onfocus=button.onmouseenter;button.onblur=button.onmouseleave;
+ });
+}
+const originalSetCompletionData=setCompletionData;
+setCompletionData=function(){originalSetCompletionData();attachFailureTooltips()};
+
+/* 최대 선택(100명) 사례에서도 결과 드로어의 길이가 과도하게 늘어나지 않도록 실패 목록만 스크롤한다. */
+const originalCompletionDataForHundred=setCompletionData;
+setCompletionData=function(){
+ originalCompletionDataForHundred();
+ const failurePanel=document.getElementById('inlineFailures');
+ failurePanel.insertAdjacentHTML('afterbegin','<div class="failure-list-caption">발송 실패 인재 <strong>100명</strong></div>');
+ const captions=failurePanel.querySelectorAll('.failure-list-caption');if(captions.length>1)captions[0].remove();
+ Object.assign(failurePanel.style,{maxHeight:'420px',overflowY:'auto'});
+ const reasons=['확인 불가 이력서','응답 대기 중인 인재','서버 · 네트워크 오류'];
+ document.getElementById('failRows').innerHTML=Array.from({length:100},(_,index)=>{
+  const number=String(index+1).padStart(2,'0');const reason=reasons[index%3];
+  return `<div class="failrow"><div>인재${number}</div><div>${index%2?'여':'남'}, ${1987+index%12}년</div><div>${3+index%14}년 ${index%11}개월</div><div>${reason}</div></div>`;
+ }).join('');
+};
+const failureListStyle=document.createElement('style');
+failureListStyle.textContent='#inlineFailures .failure-list-caption{position:sticky;top:0;z-index:2;padding:14px 17px;background:#fff;border-bottom:1px solid #e5e8ed;font-size:14px;font-weight:700}#inlineFailures .failure-list-caption strong{color:#e43131}';
+document.head.appendChild(failureListStyle);
+
+const polishStyle=document.createElement('style');
+polishStyle.textContent=`
+  .reset:before{display:none}.reset{padding:12px 16px!important;text-decoration:underline;text-underline-offset:4px}
+  .drawer{padding-bottom:88px}.drawer-head{position:sticky!important;top:0;z-index:30}.usage{position:fixed!important;z-index:31}.result-drawer{padding-bottom:112px}.result-head{position:sticky!important;top:0;z-index:30}.result-go{z-index:31}
+  #alert .alert{width:740px;border-radius:18px;box-shadow:0 16px 45px #0002}#alert .abox{padding:60px 48px 48px;text-align:center}#alert .abox h3{font-size:34px;letter-spacing:-1.4px;margin-bottom:25px}#alert .abox p{font-size:25px;line-height:1.45;color:#4f4f4f}#alert .afoot{border:0;gap:19px;padding:0 56px 56px}#alert .afoot button{border:1px solid #d2d2d2;border-radius:17px;padding:27px 20px;font-size:25px;font-weight:800;background:#fff}#alert .afoot .blue{background:#242424;color:#fff;border-color:#242424}
+  .drawer:has(#drawerLoading.show) .usage{display:none!important}.drawer:has(#drawerLoading.show){padding-bottom:0}
+  .result-drawer{padding-bottom:132px}.result-go{right:0;bottom:0;width:min(1020px,58vw);height:96px;border-radius:0;background:#fff;color:#222;border-top:1px solid #e7e7e7;text-align:right;padding:0 44px}.result-go:after{content:'';position:absolute;right:44px;top:20px;width:238px;height:56px;border-radius:10px;background:#222;z-index:-1}.result-go{color:#fff;isolation:isolate}
+ `;
+document.head.appendChild(polishStyle);
+
+const defaultAlert=showAlert;
+showAlert=function(title,text,confirm='확인',fn){
+ if(title==='검색 조건 변경')return defaultAlert('검색 조건을 변경할까요?','변경하면 선택한 인재가 모두 해제됩니다.','검색 조건 변경',()=>{if(fn)fn();});
+ return defaultAlert(title,text,confirm,fn);
+};
+
+/* 검색 조건 변경을 확정하면 별도 완료 안내 없이 선택만 해제한다. */
+document.querySelectorAll('.filter-change').forEach(button=>button.onclick=()=>{
+ if(!selected.size)return;
+ showAlert('검색 조건 변경','변경하면 선택한 인재가 모두 해제됩니다.','검색 조건 변경',clearAll);
+});
+
+const resultFooter=document.createElement('footer');
+resultFooter.className='result-footer';
+completionDrawer.appendChild(resultFooter);
+resultFooter.appendChild(document.querySelector('.result-go'));
+/* transform이 적용된 드로어 내부에서는 fixed가 콘텐츠와 함께 움직이므로, 푸터를 화면 레이어로 분리한다. */
+document.body.appendChild(resultFooter);
+const footerStyle=document.createElement('style');
+footerStyle.textContent=`.result-footer{position:fixed;z-index:31;right:0;bottom:0;width:min(1020px,58vw);height:96px;background:#fff;border-top:1px solid #e7e7e7;display:none;align-items:center;justify-content:flex-end;padding:0 44px}.result-footer .result-go{position:static!important;width:auto!important;height:auto!important;background:#222!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:18px 28px!important;text-align:center!important}.result-footer .result-go:after{display:none!important}`;
+document.head.appendChild(footerStyle);
+const originalOpenCompletionDrawer=openCompletionDrawer;
+openCompletionDrawer=function(){originalOpenCompletionDrawer();resultFooter.style.display='flex'};
+document.getElementById('back').onclick=()=>{completionDrawer.classList.remove('show');dim.classList.remove('show');resultFooter.style.display='none'};
+
+/* 전체 선택은 현재 페이지와 전체 검색 결과를 구분한다. */
+const selectAllWrap=document.querySelector('.total label');
+selectAllWrap.style.position='relative';
+const selectMenu=document.createElement('div');
+selectMenu.id='selectScopeMenu';
+selectMenu.innerHTML='<button type="button" data-scope="page">이 페이지의 인재 선택</button><button type="button" data-scope="all">모든 인재 선택</button>';
+Object.assign(selectMenu.style,{display:'none',position:'absolute',zIndex:'15',top:'42px',left:'0',width:'260px',padding:'8px',background:'#fff',border:'1px solid #e1e5e9',borderRadius:'12px',boxShadow:'0 7px 18px #0002'});
+selectMenu.querySelectorAll('button').forEach(button=>Object.assign(button.style,{display:'block',width:'100%',border:'0',borderRadius:'7px',background:'#fff',padding:'16px 14px',textAlign:'left',fontSize:'16px',color:'#333'}));
+selectAllWrap.appendChild(selectMenu);
+const maxToast=document.createElement('div');
+maxToast.textContent='✓　최대 100명까지 선택 할 수 있습니다.';
+Object.assign(maxToast.style,{display:'none',position:'fixed',zIndex:'35',bottom:'36px',left:'50%',transform:'translateX(-50%)',background:'#555',color:'#fff',borderRadius:'32px',padding:'17px 34px',fontWeight:'700',fontSize:'16px',boxShadow:'0 8px 24px #0003'});
+document.body.appendChild(maxToast);
+let maxToastTimer;
+function showMaxToast(){maxToast.style.display='block';clearTimeout(maxToastTimer);maxToastTimer=setTimeout(()=>maxToast.style.display='none',3000)}
+function applyPageSelection(){selected.clear();document.querySelectorAll('.person').forEach((checkbox,index)=>{checkbox.checked=true;checkbox.closest('.candidate').classList.add('selected');selected.add(index)});update();document.getElementById('all').checked=true}
+function applyAllSelection(){selected.clear();for(let index=0;index<100;index++)selected.add(index);document.querySelectorAll('.person').forEach(checkbox=>{checkbox.checked=true;checkbox.closest('.candidate').classList.add('selected')});update();document.getElementById('all').checked=true;showMaxToast()}
+document.getElementById('all').onclick=event=>{event.preventDefault();event.stopImmediatePropagation();selectMenu.style.display=selectMenu.style.display==='block'?'none':'block'};
+selectMenu.querySelector('[data-scope="page"]').onclick=()=>{applyPageSelection();selectMenu.style.display='none'};
+selectMenu.querySelector('[data-scope="all"]').onclick=()=>{applyAllSelection();selectMenu.style.display='none'};
+document.addEventListener('click',event=>{if(!selectAllWrap.contains(event.target))selectMenu.style.display='none'});
+
+/* 페이지 단위 전체 선택: 검색결과 전체 선택 기능은 제공하지 않는다. */
+document.getElementById('selectScopeMenu')?.remove();
+const allHeader=document.getElementById('all');
+allHeader.replaceWith(allHeader.cloneNode(true));
+const pageAll=document.getElementById('all');
+pageAll.closest('label').lastChild.textContent=' 이 페이지 인재 전체 선택';
+const personStore=Array.from({length:120},(_,i)=>({id:i,name:['김','이','박','최','정','한','오','윤','서','강'][i%10]+'**',gender:i%2?'여':'남',birth:1987+i%12,career:3+i%14,activity:i%3===0?'최근 활동':'구직중'}));
+let currentPage=1;const perPage=20;const totalPages=Math.ceil(personStore.length/perPage);
+const pager=document.createElement('div');
+pager.id='candidatePager';pager.style.cssText='display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0 0';
+list.after(pager);
+function limitToast(){showMaxToast()}
+function syncPageHeader(){
+ const pagePeople=personStore.slice((currentPage-1)*perPage,currentPage*perPage);const count=pagePeople.filter(p=>selected.has(p.id)).length;
+ pageAll.checked=count===pagePeople.length&&count>0;pageAll.indeterminate=count>0&&count<pagePeople.length;
+ pageAll.setAttribute('aria-checked',pageAll.indeterminate?'mixed':String(pageAll.checked));
+}
+function renderPage(){
+ const pagePeople=personStore.slice((currentPage-1)*perPage,currentPage*perPage);
+ list.innerHTML=pagePeople.map(p=>`<article class="candidate ${selected.has(p.id)?'selected':''}" data-person-id="${p.id}"><input class="person" type="checkbox" ${selected.has(p.id)?'checked':''} aria-label="${p.name} 선택"><div class="lock">♙</div><div class="profile"><div class="headline">${p.name} <span class="muted">${p.gender}, ${p.birth}년 (만 ${2026-p.birth}세) · 경력 ${p.career}년 ${p.id%12}개월</span><span class="badge">${p.activity}</span><span class="badge gray">구직중</span></div><div class="detail"><div><b>경력</b>㈜기업명　|　백엔드 개발자　|　${p.career}년 ${p.id%12}개월　|　재직중</div><div><b>학력</b>최종 학력 · 컴퓨터공학과 · 졸업</div><div><b>희망</b>서울, 경기　·　5,000만원</div></div><div class="tags"><span class="tag">직무 키워드</span><span class="tag">백엔드 개발</span><span class="tag">Java</span><span class="tag">+2</span><span class="tag">스킬 키워드</span><span class="tag">Figma</span></div></div><div class="actions"><button class="single">포지션 제안하기</button><div class="seen">열람한 인재</div></div></article>`).join('');
+ pager.innerHTML=`<button type="button" data-page="prev" ${currentPage===1?'disabled':''}>‹</button>${Array.from({length:totalPages},(_,i)=>`<button type="button" data-page="${i+1}" class="${currentPage===i+1?'on':''}">${i+1}</button>`).join('')}<button type="button" data-page="next" ${currentPage===totalPages?'disabled':''}>›</button>`;
+ pager.querySelectorAll('button').forEach(b=>b.style.cssText='min-width:34px;height:34px;border:1px solid #ddd;background:'+(b.classList.contains('on')?'#1464f5':'#fff')+';color:'+(b.classList.contains('on')?'#fff':'#444')+';border-radius:5px;font-weight:700');
+ updateSelectionUI();
+}
+function updateSelectionUI(){
+ const number=selected.size;document.getElementById('selectedCount').textContent=number;document.getElementById('floatbar').classList.toggle('show',number>0);syncPageHeader();
+ document.querySelectorAll('.person').forEach(box=>{const id=+box.closest('[data-person-id]').dataset.personId;box.checked=selected.has(id);box.closest('.candidate').classList.toggle('selected',selected.has(id))});
+}
+function togglePerson(id,checked){
+ if(checked&&!selected.has(id)){if(selected.size>=100){limitToast();return false}selected.add(id)}
+ if(!checked)selected.delete(id);updateSelectionUI();return true;
+}
+list.addEventListener('change',event=>{if(!event.target.classList.contains('person'))return;const id=+event.target.closest('[data-person-id]').dataset.personId;if(!togglePerson(id,event.target.checked))event.target.checked=false});
+pageAll.addEventListener('click',event=>{
+ event.preventDefault();const pagePeople=personStore.slice((currentPage-1)*perPage,currentPage*perPage);const selectedOnPage=pagePeople.filter(p=>selected.has(p.id));
+ if(selectedOnPage.length===pagePeople.length){pagePeople.forEach(p=>selected.delete(p.id));updateSelectionUI();return}
+ let wasLimited=false;for(const person of pagePeople){if(selected.has(person.id))continue;if(selected.size>=100){wasLimited=true;break}selected.add(person.id)}updateSelectionUI();if(wasLimited)limitToast();
+});
+pager.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;const target=button.dataset.page;currentPage=target==='prev'?currentPage-1:target==='next'?currentPage+1:+target;renderPage()});
+document.getElementById('reset').onclick=()=>{selected.clear();renderPage()};
+renderPage();
+</script>
+<script>
+/* Latest PRD interaction layer — preserves the existing page chrome and drawers. */
+(()=>{
+  const state={selectedCandidates:selected,currentPage:1,sendingStatus:'idle',drawerOpen:false,resultData:null,toastVisible:false,pageSize:20};
+  personStore.forEach((p,i)=>p.status=i===3?'off':'available');
+  const pageSlice=()=>personStore.slice((state.currentPage-1)*state.pageSize,state.currentPage*state.pageSize);
+  let header=document.getElementById('all'), actionbar=document.getElementById('floatbar');
+  /* Earlier prototype listeners are replaced so only the current-page policy runs. */
+  const cleanHeader=header.cloneNode(true);header.replaceWith(cleanHeader);header=cleanHeader;
+  const pageNav=pager.cloneNode(true);pager.replaceWith(pageNav);
+  const limitNotice=()=>showMaxToast();
+  const candidateTip=document.createElement('div');candidateTip.className='candidate-tip';document.body.appendChild(candidateTip);
+  Object.assign(candidateTip.style,{display:'none',position:'fixed',zIndex:'50',padding:'10px 13px',borderRadius:'7px',background:'#222',color:'#fff',fontSize:'13px',boxShadow:'0 5px 16px #0003'});
+  function renderCandidates(){
+    currentPage=state.currentPage;
+    const page=pageSlice();
+    list.innerHTML=page.map(p=>{const blocked=p.status!=='available',pending=p.status==='pending',checked=selected.has(p.id);const tip=pending?'응답 대기 중인 인재는 다중 선택할 수 없습니다.':'포지션 제안을 받지 않는 인재로, 제안할 수 없습니다.';return `<article class="candidate ${checked?'selected':''}" data-person-id="${p.id}"><span class="candidate-check-wrap" data-tip="${blocked?tip:''}"><input class="person" type="checkbox" ${checked?'checked':''} ${blocked?'disabled':''} aria-label="${p.name} 선택"></span><div class="lock">♙</div><div class="profile"><div class="headline">${p.name} <span class="muted">${p.gender}, ${p.birth}년 (만 ${2026-p.birth}세) · 경력 ${p.career}년 ${p.id%12}개월</span><span class="badge">${p.activity}</span><span class="badge gray">구직중</span></div><div class="detail"><div><b>경력</b>㈜기업명　|　백엔드 개발자　|　${p.career}년 ${p.id%12}개월　|　재직중</div><div><b>학력</b>최종 학력 · 컴퓨터공학과 · 졸업</div><div><b>희망</b>서울, 경기　·　5,000만원</div></div><div class="tags"><span class="tag">직무 키워드</span><span class="tag">백엔드 개발</span><span class="tag">Java</span></div></div><div class="actions"><span class="single-wrap" data-tip="${p.status==='off'?tip:''}"><button class="single" ${p.status==='off'?'disabled':''} data-single="${p.id}">포지션 제안하기</button></span><div class="seen">${p.status==='off'?'':pending?'<span class="pending-badge">응답 대기중</span><span class="seen-label">열람한 인재</span>':''}</div></div></article>`}).join('');
+    pageNav.innerHTML=`<button type="button" data-page="prev" ${state.currentPage===1?'disabled':''}>‹</button>${Array.from({length:totalPages},(_,i)=>`<button type="button" data-page="${i+1}" class="${state.currentPage===i+1?'on':''}">${i+1}</button>`).join('')}<button type="button" data-page="next" ${state.currentPage===totalPages?'disabled':''}>›</button>`;
+    pageNav.querySelectorAll('button').forEach(b=>b.style.cssText='min-width:34px;height:34px;border:1px solid #ddd;background:'+(b.classList.contains('on')?'#1464f5':'#fff')+';color:'+(b.classList.contains('on')?'#fff':'#444')+';border-radius:5px;font-weight:700');
+    refreshSelection();
+  }
+  function refreshSelection(){const page=pageSlice(),allowed=page.filter(p=>p.status==='available'),n=allowed.filter(p=>selected.has(p.id)).length;header.disabled=allowed.length===0;header.checked=n>0&&n===allowed.length;header.indeterminate=n>0&&n<allowed.length;header.closest('label').classList.toggle('page-select-disabled',allowed.length===0);header.closest('label').dataset.tip=allowed.length===0?'선택할 수 있는 인재가 없습니다.':'';actionbar.classList.toggle('show',selected.size>0);document.getElementById('selectedCount').textContent=selected.size;document.getElementById('expectedUse').textContent=[...selected].filter(id=>personStore[id]?.status==='available').length+'건 차감'}
+  function choose(id,on){if(on&&!selected.has(id)){if(selected.size>=100){limitNotice();return false}selected.add(id)}if(!on)selected.delete(id);refreshSelection();return true}
+  function showCandidateTip(target){const tip=target.dataset.tip;if(!tip)return;const r=target.getBoundingClientRect();candidateTip.textContent=tip;candidateTip.style.left=r.left+'px';candidateTip.style.top=(r.bottom+8)+'px';candidateTip.style.display='block'}
+  list.addEventListener('mouseover',e=>{const target=e.target.closest('[data-tip]');if(target)showCandidateTip(target)});list.addEventListener('mouseout',e=>{if(e.target.closest('[data-tip]'))candidateTip.style.display='none'});
+  header.closest('label').addEventListener('mouseenter',e=>{if(header.disabled)showCandidateTip(e.currentTarget)});header.closest('label').addEventListener('mouseleave',()=>candidateTip.style.display='none');
+  list.onclick=e=>{const wrap=e.target.closest('[data-tip]');if(wrap?.dataset.tip)showCandidateTip(wrap);const button=e.target.closest('[data-single]');if(button&&!button.disabled){showAlert('포지션 제안 재발송','기존 단건 포지션 제안 플로우로 재발송합니다.','확인',null)}};
+  list.onchange=e=>{if(!e.target.classList.contains('person'))return;const id=+e.target.closest('[data-person-id]').dataset.personId;if(!choose(id,e.target.checked))e.target.checked=false};
+  header.onclick=e=>{e.preventDefault();const allowed=pageSlice().filter(p=>p.status==='available'),all=allowed.length&&allowed.every(p=>selected.has(p.id));if(all){allowed.forEach(p=>selected.delete(p.id));renderCandidates();setTimeout(refreshSelection);return}let hit=false;for(const p of allowed){if(selected.has(p.id))continue;if(selected.size===100){hit=true;break}selected.add(p.id)}renderCandidates();setTimeout(refreshSelection);if(hit)limitNotice()};
+  pageNav.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=b.dataset.page;state.currentPage=v==='prev'?state.currentPage-1:v==='next'?state.currentPage+1:+v;renderCandidates()};
+  document.getElementById('reset').onclick=()=>{selected.clear();renderCandidates()};
+  document.querySelectorAll('.filter-change').forEach(b=>b.onclick=()=>{if(!selected.size)return;showAlert('선택한 내역이 모두 해제됩니다. 검색 조건을 변경할까요?','', '확인',()=>{selected.clear();renderCandidates()})});
+  document.getElementById('alertCancel').textContent='취소';
+  const progress=document.getElementById('drawerLoading');progress.innerHTML='<div><div class="loader-dot"></div><h3>포지션 제안을 발송하고 있어요</h3><p>최대 10초 정도 소요될 수 있습니다.<br>창을 닫아도 발송은 계속 진행됩니다.</p></div>';
+  const scenarioControl=document.createElement('div');scenarioControl.className='send-scenario';scenarioControl.innerHTML='<span>발송 결과 테스트</span><button type="button" class="on" data-mode="partial">일부 실패</button><button type="button" data-mode="success">전체 성공</button>';
+  drawer.querySelector('.warning').after(scenarioControl);let scenario='partial';
+  scenarioControl.querySelectorAll('button').forEach(button=>button.onclick=()=>{scenario=button.dataset.mode;scenarioControl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===button))});
+  document.querySelector('.closeDrawer').onclick=()=>{drawer.classList.remove('show');dim.classList.remove('show');state.drawerOpen=false};
+  function updateDrawerNotice(){drawer.querySelector('.warning').innerHTML=`<span class="notice-icon">ⓘ</span><strong>${selected.size}명</strong>에게 같은 포지션을 한 번에 제안합니다. 무분별한 발송은 수락률을 낮출 수 있으니, 신중히 발송해 주세요.`}
+  document.getElementById('bulkOpen').onclick=()=>{if(state.sendingStatus==='completed'){openResult();return}updateDrawerNotice();drawer.classList.add('show');dim.classList.add('show');state.drawerOpen=true;if(state.sendingStatus==='sending')progress.classList.add('show')};
+  function result(data){state.resultData=data;Object.entries({sentAmount:data.sent+'건',newAmount:data.new+'건',resendAmount:data.resend+'건',failAmount:data.failed+'건',offAmount:data.off+'건',pendingAmount:data.pending+'건',usageAmount:data.new+'건',remainAmount:data.remaining+'건'}).forEach(([id,v])=>document.getElementById(id).textContent=v);const failBlock=document.getElementById('failAmount').closest('.result-box');failBlock.style.display=data.failed?'block':'none';document.getElementById('failRows').innerHTML=Array.from({length:data.failed},(_,i)=>`<div class="failrow"><div>인재${String(i+1).padStart(2,'0')}**</div><div>${i%2?'여':'남'}, ${1990+i%8}년</div><div>${3+i%12}년</div><div>${i%3===0?'확인 불가 이력서':i%3===1?'응답 대기 중인 인재':'서버 · 네트워크 오류'}</div></div>`).join('');attachFailureTooltips()}
+  function openResult(){resultFooter.style.display='flex';dim.classList.add('show');completionDrawer.classList.add('show');result(state.resultData||{sent:82,new:70,resend:12,failed:18,off:10,pending:6,remaining:230})}
+  window.openPositionSendResult=openResult;
+  function showSendToast(data){toast.style.display='flex';state.toastVisible=true;const label=toast.querySelector('span'),action=toast.querySelector('button');if(data.failed){label.textContent=`포지션 제안 발송 완료 · ${data.sent}건 발송, ${data.failed}건 실패`;action.textContent='결과 보기';action.style.display='block';action.onclick=openResult}else{label.textContent=`포지션 제안 ${data.sent}건을 모두 발송했습니다.`;action.style.display='none'};clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.style.display='none';state.toastVisible=false},9000)}
+  sendButton.onclick=()=>{if(state.sendingStatus==='sending')return;const sentIds=[...selected];const sendCount=Math.min(selected.size,100);state.sendingStatus='sending';state.drawerOpen=true;sendButton.classList.add('loading');progress.classList.add('show');document.querySelector('.usage').style.display='none';setTimeout(()=>{sentIds.forEach(id=>{if(personStore[id]?.status==='available')personStore[id].status='pending'});selected.clear();renderCandidates();const count=sendCount;state.resultData=scenario==='success'?{sent:count,new:count,resend:0,failed:0,off:0,pending:0,remaining:300-count}:{sent:Math.max(0,count-18),new:Math.max(0,count-30),resend:12,failed:Math.min(18,count),off:10,pending:6,remaining:230};state.sendingStatus='completed';progress.classList.remove('show');sendButton.classList.remove('loading');document.querySelector('.usage').style.display='flex';const drawerIsVisible=drawer.classList.contains('show');drawer.classList.remove('show');if(drawerIsVisible)openResult();else if(state.currentView==='search'&&!document.hidden)showSendToast(state.resultData)},4000)};
+  document.querySelector('.closeDrawer').onclick=()=>{drawer.classList.remove('show');dim.classList.remove('show');state.drawerOpen=false};
+  document.querySelectorAll('.products button,.page-top .ticket').forEach(item=>item.onclick=()=>{state.currentView='other';drawer.classList.remove('show');dim.classList.remove('show')});
+  document.getElementById('back').onclick=()=>{completionDrawer.classList.remove('show');dim.classList.remove('show');resultFooter.style.display='none'};
+  document.querySelector('.result-go').onclick=()=>{completionDrawer.classList.remove('show');resultFooter.style.display='none';dim.classList.remove('show');showAlert('포지션 제안 관리','인재관리 > 포지션 제안 관리 > 서버 개발자 상세로 이동했습니다.','확인',null)};
+  const policyStyle=document.createElement('style');
+  policyStyle.textContent=`
+    .send-scenario{display:flex;align-items:center;gap:7px;margin:0 0 20px;font-size:12px;color:#728096}.send-scenario span{margin-right:4px}.send-scenario button{border:1px solid #d7dce4;background:#fff;color:#667085;border-radius:5px;padding:6px 9px;font-size:12px}.send-scenario button.on{border-color:#397cf5;background:#edf4ff;color:#1464f5;font-weight:700}
+    .warning{display:flex;align-items:center;gap:8px;background:#f4f6f8!important;border:0!important;color:#718092!important;padding:20px 22px!important;font-size:15px!important;line-height:1.45}.warning:before{display:none!important}.warning strong{color:#657380;font-weight:800}.notice-icon{font-size:21px;color:#8392a0;line-height:1}
+    .candidate input:disabled{cursor:not-allowed;opacity:.45}.single:disabled{background:#d7d9dd;cursor:not-allowed}.candidate-check-wrap,.single-wrap{display:inline-flex;width:auto;height:36px;align-items:center}.candidate-check-wrap{width:30px}.candidate-tip{max-width:300px}.total label{user-select:none}.total label.page-select-disabled{color:#a7afb9;cursor:not-allowed}.total label.page-select-disabled input{background:#f1f3f5;border-color:#e2e5e9;cursor:not-allowed}.pending-badge{display:inline-block;background:#edf3ff;color:#6d91d7;border-radius:5px;padding:4px 7px;font-weight:700}.seen-label{display:block;margin-top:12px}.drawer,.result-drawer{box-shadow:none!important}
+    .candidate .person{appearance:none!important;-webkit-appearance:none!important;width:28px!important;height:28px!important;margin:3px 0!important;border:1.5px solid #c7ced7!important;border-radius:4px!important;background:#fff!important;opacity:1!important}.candidate .person:checked{border-color:#1464f5!important;background:#1464f5!important;background-image:linear-gradient(45deg,transparent 42%,#fff 43%,#fff 57%,transparent 58%),linear-gradient(-45deg,transparent 42%,#fff 43%,#fff 57%,transparent 58%)!important;background-size:12px 12px!important;background-position:6px 7px,11px 7px!important;background-repeat:no-repeat!important}.candidate .person:disabled{border-color:#e2e5e9!important;background:#f1f3f5!important;opacity:1!important;cursor:not-allowed!important}
+  `;document.head.appendChild(policyStyle);
+ renderCandidates();
+})();
+</script>
+<script>
+/* Dedicated completion toast keeps this notification independent from earlier prototype toasts. */
+(()=>{
+ const completionToast=document.createElement('div');
+ completionToast.id='position-send-completion-toast';
+ completionToast.innerHTML='<strong>✓</strong><span></span><button type="button">결과 보기</button>';
+ completionToast.style.cssText='display:none;position:fixed;z-index:999;left:50%;top:30px;transform:translateX(-50%);align-items:center;gap:18px;min-width:620px;background:#666;color:#fff;padding:18px 20px 18px 28px;border-radius:46px;box-shadow:0 10px 28px #0003;font-size:18px;font-weight:700';
+ completionToast.querySelector('strong').style.cssText='font-size:30px;line-height:1';completionToast.querySelector('button').style.cssText='display:block;border:0;background:#4b4b4b;color:#fff;border-radius:32px;padding:14px 23px;font-size:16px;font-weight:800';document.body.appendChild(completionToast);
+ let completionTimer;
+ window.showPrototypeCompletionToast=data=>{completionToast.querySelector('span').textContent=data.failed?`포지션 제안 발송 완료 · ${data.sent}건 발송, ${data.failed}건 실패`:`포지션 제안 ${data.sent}건을 모두 발송했습니다.`;completionToast.querySelector('button').style.display=data.failed?'block':'none';completionToast.style.display='flex';clearTimeout(completionTimer);completionTimer=setTimeout(()=>completionToast.style.display='none',9000);completionToast.querySelector('button').onclick=()=>{completionToast.style.display='none';window.openPositionSendResult?.()}};
+ const latestSend=sendButton.onclick;
+ document.querySelector('.closeDrawer').addEventListener('click',()=>{if(window.__sendPending)window.__drawerClosedDuringSend=true;document.getElementById('reset').click()});
+ sendButton.onclick=()=>{if(window.__sendPending)return;window.__sendPending=true;window.__drawerClosedDuringSend=false;latestSend();setTimeout(()=>{window.__sendPending=false;const searchIsVisible=document.getElementById('searchPage').offsetParent!==null;if(window.__drawerClosedDuringSend&&searchIsVisible)window.showPrototypeCompletionToast({sent:82,failed:18})},4050)};
+})();
+</script>
+<script>
+/* Keep the proposal CTA outside the transformed drawer so it remains fixed while the form scrolls. */
+(()=>{
+ const proposalDrawer=document.getElementById('drawer');
+ const proposalUsage=proposalDrawer.querySelector('.usage');
+ const proposalFooter=document.createElement('footer');
+ proposalFooter.className='proposal-footer';
+ proposalFooter.appendChild(proposalUsage);document.body.appendChild(proposalFooter);
+ const style=document.createElement('style');
+ style.textContent=`.proposal-footer{display:none;position:fixed;z-index:31;right:0;bottom:0;width:min(910px,55vw);height:88px;background:#fff;border-top:1px solid #e5e5e5}.proposal-footer .usage{position:static!important;width:100%!important;height:100%;display:flex;padding:17px 40px!important}.drawer{padding-bottom:88px!important}.drawer:has(#drawerLoading.show){padding-bottom:0!important}.drawer:has(#drawerLoading.show)~.proposal-footer{display:none!important}`;
+ document.head.appendChild(style);
+ function syncFooter(){const loading=document.getElementById('drawerLoading').classList.contains('show');proposalFooter.style.display=proposalDrawer.classList.contains('show')&&!loading?'block':'none'}
+ new MutationObserver(syncFooter).observe(proposalDrawer,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(syncFooter).observe(document.getElementById('drawerLoading'),{attributes:true,attributeFilter:['class']});
+ syncFooter();
+})();
+</script></body></html>
